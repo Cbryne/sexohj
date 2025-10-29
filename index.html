@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1" />
+  <title>Você é linda, Mavie</title>
+  <style>
+    :root{--bg1:#0f172a;--bg2:#1e293b;--accent:#ff5c8a}
+    html,body{height:100%;margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,'Helvetica Neue',Arial}
+    body{display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--bg1),var(--bg2));color:#fff}
+    .card{width:92vw;max-width:420px;padding:28px;border-radius:18px;backdrop-filter:blur(6px);box-shadow:0 10px 30px rgba(2,6,23,0.6);position:relative;overflow:hidden;text-align:center}
+    h1{font-size:clamp(22px,6.5vw,36px);margin:0 0 8px;letter-spacing:0.2px}
+    p{font-size:clamp(16px,4.5vw,20px);margin:0 0 18px}
+
+    /* pulsing text */
+    .pulse{animation:pulse 1400ms infinite alternate;display:inline-block}
+    @keyframes pulse{from{transform:scale(1)}to{transform:scale(1.06)}}
+
+    /* floating hearts */
+    .hearts{pointer-events:none;position:absolute;left:0;right:0;top:0;bottom:0}
+    .heart{position:absolute;width:28px;height:28px;transform:translate(-50%,-50%) rotate(45deg);background:var(--accent);border-radius:6px;opacity:0.95;animation:float linear infinite}
+    .heart:before,.heart:after{content:"";position:absolute;width:28px;height:28px;background:var(--accent);border-radius:50%}
+    .heart:before{top:-14px;left:0}
+    .heart:after{left:14px;top:0}
+    @keyframes float{
+      0%{transform:translate(var(--x,0),var(--y,0)) rotate(45deg) scale(0.9);opacity:0}
+      10%{opacity:1}
+      100%{transform:translate(calc(var(--x)*1px),calc(var(--y)-300px)) rotate(45deg) scale(0.7);opacity:0}
+    }
+
+    /* small footer */
+    .small{font-size:12px;opacity:0.7;margin-top:12px}
+
+    /* ensure tap targets comfortable on mobile */
+    .space{height:8vh}
+  </style>
+</head>
+<body>
+  <div class="card" role="main">
+    <h1 class="pulse">Você é linda, Mavie</h1>
+    <p>Quero muito você</p>
+    <div class="small">Na minha fila do lol</div>
+    <div class="space"></div>
+    <div class="hearts" aria-hidden="true">
+      <!-- Generate hearts with inline styles for random positions and speeds -->
+      <div class="heart" style="left:18%;top:85%;--x:-10;--y:0;animation-duration:7s;animation-delay:0.2s"></div>
+      <div class="heart" style="left:36%;top:92%;--x:-20;--y:0;animation-duration:6s;animation-delay:0.6s;transform-origin:center"></div>
+      <div class="heart" style="left:54%;top:88%;--x:10;--y:0;animation-duration:8s;animation-delay:0.4s"></div>
+      <div class="heart" style="left:72%;top:95%;--x:20;--y:0;animation-duration:6.5s;animation-delay:1s"></div>
+      <div class="heart" style="left:86%;top:80%;--x:-5;--y:0;animation-duration:7.5s;animation-delay:0.8s"></div>
+    </div>
+  </div>
+
+  <script>
+    // Make sure the card remains vertically centered on small screens with keyboard open
+    (function(){
+      const card = document.querySelector('.card');
+      function adjust(){
+        const vh = window.innerHeight * 0.01;
+        document.documentElement.style.setProperty('--vh', `${vh}px`);
+      }
+      window.addEventListener('resize', adjust);
+      adjust();
+    })();
+  </script>
+</body>
+</html>
